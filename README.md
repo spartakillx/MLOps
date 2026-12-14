@@ -57,34 +57,7 @@ Both models beat the baselines. The random forest was no better than logistic re
 
 **Model repository:** each trained model is saved in `models/` with a model card (version, date, training seasons, test metrics, feature distributions), and every version is tracked in git. With MLflow installed, `src/train.py` also logs every candidate as an MLflow run and registers the final model as `nba-game-predictor`.
 
-## 5. Production
-**Run locally**
-```bash
-pip install -r requirements.txt
-streamlit run app.py
-```
-
-**Deploy on Streamlit Community Cloud**
-1. Push this folder to a GitHub repository.
-2. Go to share.streamlit.io, choose **Create app**, and pick the repository, branch `main`, and main file `app.py`.
-3. Click **Deploy**. You get a public link to share with users.
-
-**Docker**
-```bash
-docker build -t nba-predictor .
-docker run -p 8501:8501 nba-predictor
-```
-Then open http://localhost:8501.
-
-**Retrain the model** (for example, in the off-season or when monitoring raises an alert)
-```bash
-pip install -r requirements-dev.txt
-python -m src.train --snapshot   # downloads data, compares models, saves the new version
-mlflow ui --backend-store-uri sqlite:///mlflow.db   # optional: view the runs
-```
-To start a new season, update `CURRENT_SEASON` and the season lists in `src/config.py`.
-
-## 6. Model monitoring
+## 5. Model monitoring
 The **Model Monitoring** page scores every completed game this season. None of these games were used in training, so it is a true out-of-sample check.
 - **Performance:** accuracy, Brier score and log loss vs. the 2026 benchmark, with an alert if accuracy falls more than 5 points below it.
 - **Accuracy by week:** a trend chart against the benchmark line.
