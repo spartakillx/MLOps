@@ -1,0 +1,20 @@
+digraph G {
+  rankdir=TB; dpi=150; fontname="Helvetica"; nodesep=0.35; ranksep=0.45;
+  node [shape=box, style=rounded, fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9];
+  src [label="Online source\nESPN NBA box scores + schedule\n(SportsDataverse on GitHub, daily)"];
+  ingest [label="1. Ingest\nsrc/data.py\n(download + local snapshot)"];
+  feat [label="2. Features\nsrc/features.py\npre-game form, record, rest"];
+  train [label="3. Train + compare\nsrc/train.py\nbaselines, logistic, random forest"];
+  repo [label="4. Model repository\nmodels/ in GitHub\n(+ MLflow runs and registry)"];
+  app [label="5. Streamlit app\napp.py\nupcoming games + matchup builder"];
+  docker [label="Docker image /\nStreamlit Cloud"];
+  user [label="End user\n(basketball fan)", shape=ellipse];
+  mon [label="6. Monitoring page\naccuracy, calibration, drift"];
+  retrain [label="Retrain\n(off-season or on alert)", shape=diamond, fontsize=10];
+  src -> ingest -> feat -> train -> repo -> app -> docker -> user;
+  ingest -> app [style=dashed, label="live data (6 h cache)"];
+  app -> mon [label="completed games"];
+  mon -> retrain [label="accuracy drop\nor drift"];
+  retrain -> train [style=dashed];
+}

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+mlflow.db
+mlruns/
+.ipynb_checkpoints/
+.DS_Store

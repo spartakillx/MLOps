@@ -1,0 +1,5 @@
+model,accuracy,log_loss,brier,auc
+baseline_home_team_wins,0.5546,0.6873,0.2471,0.5
+baseline_better_last10_record,0.6404,0.6521,0.2298,0.6526
+logistic_regression,0.6669,0.6088,0.2102,0.7263
+random_forest,0.6646,0.6064,0.2095,0.7261
